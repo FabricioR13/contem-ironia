@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Design do pedido — Contém Ironia</title>
+  <link rel="icon" href="img/logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+  <style>
+    .dz { max-width: 900px; margin: 0 auto; padding: 16px; }
+    .dz h1 { font-size: 34px; margin: 10px 0 0; }
+    .dz .cab { color: var(--suave); margin-bottom: 16px; }
+    .it { background: var(--card); border: 1px solid var(--linha); border-radius: 18px; padding: 16px; margin-bottom: 16px; scroll-margin-top: 80px; }
+    .it.alvo { border-color: var(--rosa); }
+    .it h2 { margin: 0 0 10px; font-size: 26px; }
+    .imgs { display: grid; gap: 12px; grid-template-columns: 1fr; }
+    .imgs figure { margin: 0; background: #fff; border-radius: 14px; overflow: hidden; }
+    .imgs figure.xadrez { background: repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 0 / 20px 20px; }
+    .imgs figcaption { background: var(--card2); color: var(--suave); font-size: 12px; padding: 6px 10px; display: flex; justify-content: space-between; align-items: center; }
+    .imgs img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+    .imgs figure.larga { grid-column: 1 / -1; } .imgs figure.larga img { aspect-ratio: auto; }
+    dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 12px 0 0; font-size: 14px; }
+    dt { color: var(--suave); } dd { margin: 0; font-weight: 600; }
+    .aviso { background: #3a0f1d; border: 1px solid #7a2236; padding: 14px; border-radius: 14px; }
+    @media (min-width: 640px) { .imgs { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topo"><a class="marca" href="./"><img src="img/logo.png" alt=""><span><b>[ CONTÉM IRONIA ]</b><small>Design do pedido</small></span></a></header>
+  <main class="dz" id="dz"><p>Carregando pedido…</p></main>
+  <script src="js/dados.js"></script>
+  <script src="js/armazenamento.js"></script>
+  <script>
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    (async () => {
+      const el = document.getElementById("dz");
+      const codigo = new URLSearchParams(location.search).get("p");
+      if (!codigo) { el.innerHTML = '<p class="aviso">Link sem código de pedido.</p>'; return; }
+      let p = null;
+      try { p = await Armazem.buscar(codigo); } catch (e) { console.error(e); }
+      if (!p) {
+        el.innerHTML = `<h1>Pedido ${esc(codigo)}</h1><div class="aviso"><b>Não encontrei esse pedido.</b><br>
+          ${Armazem.modoDemo() ? "Este catálogo está em <b>modo demonstração</b>: o design fica salvo só no aparelho onde o pedido foi feito. Na versão final, o link abre em qualquer celular." : "Confira se o link está completo."}</div>`;
+        return;
+      }
+      const data = p.criadoEm ? new Date(p.criadoEm).toLocaleString("pt-BR") : "";
+      el.innerHTML = `<h1>Pedido ${esc(p.codigo)}</h1>
+        <p class="cab">${esc(p.cliente.nome)} · ${esc(p.cliente.fone)}${data ? " · " + data : ""}<br>
+        ${p.entrega.tipo === "tele" ? `🛵 Tele: ${esc(p.entrega.rua)}, ${esc(p.entrega.num)} — ${esc(p.entrega.bairro)}` : "📍 Retirada na loja"} · 💳 ${esc(p.pagamento)}</p>` +
+        p.itens.map((i, n) => !i.personalizado ? "" : `
+        <section class="it" id="item${n + 1}">
+          <h2>${n + 1}. ${i.qtd}x ${esc(i.nome)}</h2>
+          <div class="imgs">
+            <figure class="larga"><img src="${i.mockup}" alt="Prévia"><figcaption>Prévia montada pelo cliente <a download="${p.codigo}-item${n + 1}-previa.jpg" href="${i.mockup}">baixar</a></figcaption></figure>
+            ${[["original", "frente"], ["originalVerso", "verso"]].map(([k, l]) => i[k] ? `<figure class="xadrez"><img src="${i[k]}" alt="Arte ${l}"><figcaption>Arte original — ${l} (sem marca d'água) <a download="${p.codigo}-item${n + 1}-arte-${l}.png" href="${i[k]}">baixar</a></figcaption></figure>` : "").join("")}
+          </div>
+          <dl>${i.opcoes.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}
+            <dt>Quantidade</dt><dd>${i.qtd}</dd>${i.obs ? `<dt>Observações</dt><dd>${esc(i.obs)}</dd>` : ""}
+            <dt>Valor</dt><dd>${brl(i.preco * i.qtd)}</dd></dl>
+        </section>`).join("");
+      const alvo = document.querySelector(location.hash || "#x");
+      if (alvo) { alvo.classList.add("alvo"); alvo.scrollIntoView(); }
+    })();
+  </script>
+</body>
+</html>

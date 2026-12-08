@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contém Ironia — Moda, rock e peças personalizadas</title>
+  <meta name="description" content="Camisetas, canecas e almofadas personalizadas, looks alternativos e acessórios. Monte sua personalização e veja a prévia na hora. Tele em Cachoeirinha/RS.">
+  <meta name="theme-color" content="#0e0b12">
+  <!-- Prévia do link no WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contém Ironia — Moda, rock e ironia 🤘">
+  <meta property="og:description" content="Sua ideia vira estampa! Monte sua camiseta, caneca ou almofada e veja como fica. Tele em Cachoeirinha.">
+  <meta property="og:image" content="https://contem-ironia.pages.dev/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Contém Ironia">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:url" content="https://contem-ironia.pages.dev/">
+  <link rel="icon" href="img/logo.png">
+  <link rel="apple-touch-icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Permanent+Marker&family=Pirata+One&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <a href="#" class="marca" aria-label="Início">
+      <img src="img/logo.png" alt="Logo Contém Ironia">
+      <span><b>[ CONTÉM IRONIA ]</b><small>Moda, rock e ironia 🤘</small></span>
+    </a>
+    <button class="btn-carrinho" id="abrir-carrinho" aria-label="Abrir carrinho">
+      <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM6.2 6l.6 3H20l-1.6 7H7.4L4.3 2H1v2h1.7l3.1 13.1h13.9L22.5 6H6.2Z"/></svg>
+      <span class="badge" id="badge" hidden>0</span>
+    </button>
+  </header>
+
+  <div class="aviso-fechada" id="aviso-fechada" hidden>🔒 <b>Loja fechada no momento.</b> <span></span></div>
+  <!-- ============ CATÁLOGO ============ -->
+  <main id="v-catalogo">
+    <section class="hero">
+      <div class="hero-txt">
+        <span class="selo">Moda alternativa • Cachoeirinha/RS</span>
+        <h1>Sua ideia vira <em>estampa</em></h1>
+        <p>Camisetas, canecas e almofadas personalizadas, looks alternativos e acessórios com atitude.</p>
+        <a href="#montar" class="btn btn-grad">🎨 Monte sua personalização</a>
+      </div>
+    </section>
+
+    <ul class="faixa">
+      <li>🛵 <b>Tele</b> em Cachoeirinha</li>
+      <li>📍 <b>Retire</b> na loja</li>
+      <li>👀 <b>Prévia</b> antes de pedir</li>
+    </ul>
+
+    <nav class="abas-wrap" aria-label="Categorias">
+      <div class="busca"><input id="busca" type="search" placeholder="🔎 Buscar camiseta, caneca, anel…" aria-label="Buscar produtos"></div>
+      <div class="abas" id="abas"></div>
+    </nav>
+
+    <section class="montar-cta">
+      <div>
+        <h2>[ Monte sua personalização ]</h2>
+        <p>Escolha a peça, o tamanho e a cor, envie sua arte e veja na hora como fica. Baixe a prévia em imagem ou PDF.</p>
+      </div>
+      <div class="cta-pecas">
+        <a href="#montar/camiseta"><span>👕</span>Camiseta</a>
+        <a href="#montar/caneca"><span>☕</span>Caneca</a>
+        <a href="#montar/almofada"><span>🛋️</span>Almofada</a>
+      </div>
+    </section>
+
+    <h2 class="titulo-cat" id="titulo-cat">Tudo</h2>
+    <section class="grade" id="grade"></section>
+    <p class="vazio" id="vazio" hidden>Nada encontrado. Tenta outra palavra ou fala com a gente no WhatsApp 😉</p>
+
+    <section class="como">
+      <h2>[ Como funciona ]</h2>
+      <ol>
+        <li><b>1. Monte</b><span>Escolha a peça, tamanho e cor e envie sua arte (ou peça ajuda pra criar).</span></li>
+        <li><b>2. Confira</b><span>Veja a prévia ao vivo e baixe em imagem ou PDF.</span></li>
+        <li><b>3. Peça</b><span>Finalize no carrinho: o pedido chega no nosso WhatsApp com tudo certinho.</span></li>
+      </ol>
+    </section>
+  </main>
+
+  <!-- ============ MONTADOR ============ -->
+  <main id="v-montador" hidden>
+    <div class="mt-topo">
+      <a href="#" class="voltar">← Catálogo</a>
+      <h1>[ Monte sua personalização ]</h1>
+    </div>
+    <div class="mt">
+      <div class="mt-palco" id="mt-palco">
+        <div class="mt-lados-bar">
+          <div class="seg" id="mt-lados"><button type="button" data-lado="frente">Frente</button><button type="button" data-lado="verso">Verso</button></div>
+          <button type="button" class="btn-virar" id="mt-virar">🔄 Virar</button>
+        </div>
+        <canvas id="mt-canvas" aria-label="Prévia da peça personalizada"></canvas>
+        <p class="dica">Arraste a arte para posicionar. A marca d'água aparece na prévia e nos downloads.</p>
+        <p class="mt-resumo" id="mt-resumo"></p>
+      </div>
+
+      <div class="mt-controles">
+        <div class="bloco">
+          <h3>1. Escolha a peça</h3>
+          <div class="mt-tipo">
+            <button type="button" data-tipo="camiseta"><span>👕</span>Camiseta</button>
+            <button type="button" data-tipo="caneca"><span>☕</span>Caneca</button>
+            <button type="button" data-tipo="almofada"><span>🛋️</span>Almofada</button>
+          </div>
+        </div>
+
+        <div class="bloco">
+          <h3 id="mt-lbl-tam">2. Tamanho</h3>
+          <div class="chips" id="mt-tam"></div>
+          <div id="mt-bloco-modelo">
+            <h4>Modelo</h4><div class="chips" id="mt-modelo"></div>
+          </div>
+        </div>
+
+        <div class="bloco">
+          <h3>3. Cor</h3>
+          <div class="swatches" id="mt-cor"></div>
+          <div id="mt-bloco-interna"><h4>Cor interna e alça</h4><div class="swatches" id="mt-interna"></div></div>
+        </div>
+
+        <div class="bloco">
+          <h3>4. Seu design <small>(lado: <span id="mt-lado-nome">frente</span>)</small></h3>
+          <p class="mini">Use o botão 🔄 Virar para colocar arte ou mensagem do outro lado. <span id="mt-extra-verso"></span></p>
+          <label class="btn btn-upload"><input type="file" id="mt-file" accept="image/png,image/jpeg,image/webp" hidden><span id="mt-upload-lbl">Enviar meu design</span></label>
+          <p class="mini">PNG com fundo transparente fica perfeito. JPG também serve.</p>
+          <div id="mt-ajustes" hidden>
+            <label class="range">Tamanho <input type="range" id="mt-zoom" min="20" max="250" value="100"></label>
+            <label class="range">Girar <input type="range" id="mt-rot" min="-180" max="180" value="0"></label>
+            <div class="linha"><button type="button" class="btn-sec" id="mt-centro">Centralizar</button><button type="button" class="btn-sec" id="mt-remover">Remover imagem</button></div>
+          </div>
+          <label class="check"><input type="checkbox" id="mt-semarte"> Não tenho a arte, quero ajuda da loja para criar</label>
+        </div>
+
+        <div class="bloco">
+          <h3>5. Texto <small>(opcional)</small></h3>
+          <textarea id="mt-texto" rows="2" maxlength="60" placeholder="Ex.: Rock até morrer 🤘"></textarea>
+          <div class="linha">
+            <select id="mt-fonte" aria-label="Fonte">
+              <option value="Bebas Neue">Bebas Neue</option>
+              <option value="Pirata One">Pirata One (gótica)</option>
+              <option value="Permanent Marker">Permanent Marker</option>
+              <option value="Poppins">Poppins</option>
+            </select>
+            <input type="color" id="mt-cortexto" value="#ffffff" aria-label="Cor do texto">
+          </div>
+          <label class="range">Tamanho do texto <input type="range" id="mt-tamtexto" min="30" max="160" value="70"></label>
+          <div class="chips" id="mt-mover" hidden><span class="mini">Arrastar:</span><button type="button" class="chip" data-c="img">Imagem</button><button type="button" class="chip" data-c="txt">Texto</button></div>
+        </div>
+
+        <div class="bloco">
+          <h3>6. Observações</h3>
+          <textarea id="mt-obs" rows="2" placeholder="Algum detalhe? Nome, data, posição da arte…"></textarea>
+        </div>
+
+        <div class="mt-fecha">
+          <div class="qtd"><button type="button" id="mt-menos" aria-label="Menos">−</button><span id="mt-qtd">1</span><button type="button" id="mt-mais" aria-label="Mais">+</button></div>
+          <div class="preco-final"><small>Total</small><b id="mt-preco">R$ 0,00</b></div>
+        </div>
+        <div class="linha downloads">
+          <button type="button" class="btn-sec" id="mt-png">⬇️ Baixar imagem</button>
+          <button type="button" class="btn-sec" id="mt-pdf">📄 Baixar PDF</button>
+        </div>
+        <button type="button" class="btn btn-grad largo" id="mt-add">Adicionar ao carrinho 🛒</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <img src="img/logo.png" alt="" width="64" height="64">
+    <p><b>[ CONTÉM IRONIA ]</b><br>Estrada dos Caetanos, 2210, loja 3 — Meu Rincão, Cachoeirinha/RS</p>
+    <p><a href="https://wa.me/5551994137481" target="_blank" rel="noopener">💬 (51) 99413-7481</a> · <a href="https://instagram.com/lojacontemironia" target="_blank" rel="noopener">📸 @lojacontemironia</a></p>
+    <p class="tf">Site desenvolvido por <a href="https://wa.me/5551982165186" target="_blank" rel="noopener">TF Solutions</a></p>
+  </footer>
+
+  <!-- Produto -->
+  <div class="modal" id="modal-produto" hidden>
+    <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="mp-nome">
+      <button class="fechar" data-fechar aria-label="Fechar">×</button>
+      <div id="mp-conteudo"></div>
+    </div>
+  </div>
+
+  <!-- Carrinho -->
+  <aside class="gaveta" id="carrinho" hidden>
+    <div class="gaveta-caixa" role="dialog" aria-modal="true" aria-label="Carrinho">
+      <div class="gaveta-topo"><h2>🛒 Seu carrinho</h2><button class="fechar" data-fechar aria-label="Fechar">×</button></div>
+      <div id="car-itens"></div>
+      <form id="car-form" novalidate hidden>
+        <h3>Seus dados</h3>
+        <label>Nome<input id="f-nome" autocomplete="name" required></label>
+        <label>WhatsApp<input id="f-fone" type="tel" autocomplete="tel" placeholder="(51) 99999-9999" required></label>
+        <h3>Entrega</h3>
+        <div class="opcoes-entrega">
+          <label class="op"><input type="radio" name="entrega" value="retirada" checked><span><b>📍 Retirar na loja</b><small>Estrada dos Caetanos, 2210, loja 3 — Meu Rincão</small></span><em>Grátis</em></label>
+          <label class="op"><input type="radio" name="entrega" value="tele"><span><b>🛵 Tele em Cachoeirinha</b><small>Por enquanto, só em Cachoeirinha</small></span><em id="taxa-tele"></em></label>
+        </div>
+        <div id="f-endereco" hidden>
+          <label>Rua<input id="f-rua" autocomplete="address-line1"></label>
+          <div class="linha"><label>Número<input id="f-num" inputmode="numeric"></label><label>Bairro<input id="f-bairro"></label></div>
+          <label>Complemento / referência<input id="f-comp"></label>
+        </div>
+        <h3>Pagamento</h3>
+        <select id="f-pag"><option>Pix</option><option>Cartão (na entrega/retirada)</option><option>Dinheiro</option></select>
+        <label id="f-troco-l" hidden>Troco para quanto?<input id="f-troco" inputmode="decimal" placeholder="Ex.: 100"></label>
+        <label>Observações<textarea id="f-obs" rows="2"></textarea></label>
+        <div class="totais" id="car-totais"></div>
+        <p class="esg-aviso" id="car-fechada" hidden>🔒 A loja está fechada agora. Seu carrinho fica guardado para enviar quando abrirmos.</p>
+        <button class="btn btn-whats largo" type="submit" id="car-enviar">Enviar pedido no WhatsApp</button>
+        <p class="mini centro">Você será levado ao WhatsApp da loja com o pedido pronto.</p>
+      </form>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/dados.js"></script>
+  <script src="js/armazenamento.js"></script>
+  <script src="js/montador.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
